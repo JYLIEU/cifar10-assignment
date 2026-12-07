@@ -49,6 +49,7 @@ def parse_args():
     p.add_argument("--weight-decay", type=float, default=5e-4)
     p.add_argument("--use-augment", action="store_true")
     p.add_argument("--label-smoothing", type=float, default=0.0)
+    p.add_argument("--optimizer", type=str, default="adamw", choices=["adamw", "sgd"])
     p.add_argument("--scheduler", type=str, default="none", choices=["none", "cosine"])
     p.add_argument("--data-dir", type=str, default="data")
     p.add_argument("--output-dir", type=str, default="outputs")
@@ -78,10 +79,13 @@ def main():
 
     model = build_model(args.model).to(device)
     n_params = count_parameters(model)
-    print(f"model: {args.model}, params: {n_params:,}")
+    print(f"model: {args.model}, params: {n_params:,}, optimizer: {args.optimizer}")
 
     criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    if args.optimizer == "adamw":
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    else:
+        optimizer = torch.optim.SGD(model.parameters(), lr=args.lr, momentum=0.9, weight_decay=args.weight_decay)
     scheduler = CosineAnnealingLR(optimizer, T_max=args.epochs) if args.scheduler == "cosine" else None
 
     os.makedirs(f"{args.output_dir}/checkpoints", exist_ok=True)
@@ -160,6 +164,7 @@ def main():
         f.write(f"use_augment: {args.use_augment}\n")
         f.write(f"label_smoothing: {args.label_smoothing}\n")
         f.write(f"scheduler: {args.scheduler}\n")
+        f.write(f"optimizer: {args.optimizer}\n")
         f.write(f"lr: {args.lr}\n")
         f.write(f"weight_decay: {args.weight_decay}\n")
         f.write(f"batch_size: {args.batch_size}\n")
