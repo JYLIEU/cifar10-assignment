@@ -1,0 +1,26 @@
+# 数据
+data/
+*.npz
+*.npy
+
+# 输出产物
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 临时文件
+check_data.py
+data_sample.png
