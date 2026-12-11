@@ -50,7 +50,7 @@ def parse_args():
     p.add_argument("--use-augment", action="store_true")
     p.add_argument("--label-smoothing", type=float, default=0.0)
     p.add_argument("--optimizer", type=str, default="adamw", choices=["adamw", "sgd"])
-    p.add_argument("--scheduler", type=str, default="none", choices=["none", "cosine"])
+    p.add_argument("--scheduler", type=str, default="cosine", choices=["none", "cosine"])
     p.add_argument("--data-dir", type=str, default="data")
     p.add_argument("--output-dir", type=str, default="outputs")
     p.add_argument("--max-train-samples", type=int, default=None)

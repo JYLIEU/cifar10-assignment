@@ -2,7 +2,7 @@
 
 ## 一、实验环境（对应报告第四节）
 - **硬件**：Kaggle GPU (Tesla T4 x2)，显存 16GB x 2，CPU 13GB RAM
-- **软件**：Python 3.x, PyTorch (根据你的实际填), torchvision
+- **软件**：Python 3.x, PyTorch (根据实际填，Kaggle 默认), torchvision
 - **数据标准化**：mean=[0.4880, 0.4783, 0.4412], std=[0.2426, 0.2387, 0.2560]（基于训练集统计）
 
 ---
@@ -12,27 +12,27 @@
 - **模型特定配置**：
   - CNN: 优化器 AdamW, LR = 0.001, WD = 5e-4
   - ViT: 优化器 AdamW, LR = 0.001, WD = 5e-4
-  - ResNet: 优化器 SGD (Momentum 0.9), LR = 0.1, WD = 1e-4 （*注意：需修改代码支持，暂未跑*）
+  - ResNet: 优化器 SGD (Momentum 0.9), LR = 0.1, WD = 5e-4
 
 ---
 
 ## 三、三个模型基线对比（对应报告第六节）
-*（跑完把数字填进来，Acc 和 F1 保留 4 位小数，时间填秒数）*
 
 | 模型 | Accuracy | Macro F1 | 参数量 (params) | 训练时间 (s) |
 |---|---|---|---|---|
-| **CNN** | *待填* | *待填* | 620,810 | *待填* |
-| **ResNet** | *待填* | *待填* | *待填* | *待填* |
-| **ViT** | *待填* | *待填* | *待填* | *待填* |
+| **CNN** | 74.75% | 75.07% | 620,810 | 113.34 |
+| **ResNet** | 72.38% | 72.56% | 2,797,610 | 376.05 |
+| **ViT** | 61.08% | 60.90% | 809,354 | 186.44 |
+
+*分析要点：CNN 表现最好，ResNet 因无正则无增强发生严重过拟合，ViT 因缺乏归纳偏置和预训练在小数据上表现垫底。*
 
 ---
 
-## 四、优化实验记录（对应报告第五节、第七节）
-*（目前计划针对 ResNet 进行优化）*
+## 四、优化实验记录（针对 ResNet 优化，对应报告第五节、第七节）
 
 | 实验 | 具体改动 | 保持不变的条件 | Acc | Macro F1 | 耗时 | 相对基线变化 |
 |---|---|---|---|---|---|---|
-| **基线** | 原始配置 | - | *待填* | *待填* | *待填* | - |
+| **基线** | 原始配置 | - | 72.38% | 72.56% | 376.05s | - |
 | **改进 A** | 数据增强(裁剪+翻转+Erasing) | 模型/优化器/LR/Epoch | *待填* | *待填* | *待填* | *待填* |
 | **改进 B** | Cosine调度 + Label Smoothing 0.1 | 模型/优化器/LR/Epoch/无增强 | *待填* | *待填* | *待填* | *待填* |
 | **组合(可选)** | A + B | 模型/优化器/LR/Epoch | *待填* | *待填* | *待填* | *待填* |
@@ -40,8 +40,15 @@
 ---
 
 ## 五、需留存的图表产物清单（对应报告第六节）
-*（跑完后确认 /kaggle/working/outputs 里有这些，并下载备份）*
-- [ ] cnn_history.csv (画训练/验证曲线)
-- [ ] cnn_val_pred.npy & cnn_val_label.npy (画 CNN 混淆矩阵)
-- [ ] cnn_summary.txt
-- [ ] (ResNet 和 ViT 同上)
+- [x] cnn_history.csv
+- [x] cnn_val_pred.npy & cnn_val_label.npy
+- [x] cnn_summary.txt & cnn_best.pth
+- [x] resnet_history.csv
+- [x] resnet_val_pred.npy & resnet_val_label.npy
+- [x] resnet_summary.txt & resnet_best.pth
+- [x] vit_history.csv
+- [x] vit_val_pred.npy & vit_val_label.npy
+- [x] vit_summary.txt & vit_best.pth
+- [ ] resnet_optA_summary.txt & resnet_optA_best.pth
+- [ ] resnet_optB_summary.txt & resnet_optB_best.pth
+- [ ] resnet_optAB_summary.txt & resnet_optAB_best.pth

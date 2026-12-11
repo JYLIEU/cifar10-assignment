@@ -30,7 +30,7 @@ class CIFAR10Dataset(Dataset):
         return img, idx
 
 
-def get_transforms(train=True, use_augment=False):
+def get_transforms(train=True, use_augment=True):
     normalize = transforms.Normalize(mean=TRAIN_MEAN, std=TRAIN_STD)
 
     if train and use_augment:
